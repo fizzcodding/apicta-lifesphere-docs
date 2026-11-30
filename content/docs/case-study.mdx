@@ -1,0 +1,35 @@
+---
+title: Case Study & Validation
+description: Engineering rationale, deterministic math models, honest simulation boundaries, and step-by-step validation plan.
+---
+
+## Engineering Rationale: Math First, Black-Box Last
+
+In home caregiving, opaque AI models create two risks: false alarms that erode family trust, and missed slow trends that matter clinically. LifeSphere uses transparent, deterministic signal processing wherever possible.
+
+### 1. Fever Early Warning (Circadian + CUSUM)
+- Human skin temperature oscillates naturally over a 24-hour cycle.
+- Vital32 models a personal **circadian cosine baseline** and runs a **CUSUM (Cumulative Sum)** change detector on residuals across consecutive hourly readings.
+- This catches gradual upward drifts without requiring cloud inference. It is an experimental early-warning signal, **not** a validated medical diagnostic.
+
+### 2. Tremor-Band Monitoring (4 to 6 Hz)
+- A wrist IMU monitors energy in the **4 to 6 Hz band** over time against a personal baseline.
+- Persistent shifts are flagged for **clinician review**. LifeSphere does not diagnose Parkinson's disease or neurological disorders.
+
+### 3. Fall Check-In Sequence
+- Combines freefall detection, impact peak, and post-impact stillness thresholds.
+- Triggers a voice check-in (*"Are you okay?"*) before escalating to caregivers, reducing false panic while preserving rapid response.
+
+## Prototype vs. Simulation Honesty
+
+To maintain strict engineering integrity for APICTA judges:
+- **No fabricated clinical accuracy numbers** are claimed.
+- **No seizure prediction** or biological-age claims are made (pre-seizure prediction requires clinical EEG datasets outside a wrist wearable's scope).
+- **Indoor localization simulations** (e.g., UWB ranging noise modeled around 10 cm in a 6 m x 5 m room) are design analyses, not verified multi-home navigation accuracy claims.
+- **Subsystem validation** precedes full-home deployment: each module is bench-tested independently before supervised multi-room integration.
+
+## Step-by-Step Validation Roadmap
+
+1. **Component & Bench Verification (Active):** Power budgets, I2C/SPI sensor stability, ESP32-S3-mini PCB bring-up, dispenser jam/release tests, and offline MQTT failover.
+2. **Controlled Indoor Trials (Next):** Multi-room rover obstacle-stop tests, Bangla accent voice accuracy under home noise, and 24-hour wearable baseline logging.
+3. **Supervised Household Pilots (Dhaka):** Small paid/sponsored pilots measuring real installation time, false-alarm rate, maintenance load, and actual BOM margins before scaling.

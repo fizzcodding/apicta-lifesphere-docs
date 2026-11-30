@@ -1,0 +1,32 @@
+---
+title: Architecture, Security & Safety
+description: Sound local-first architecture, consent-first privacy, and human-in-the-loop safety for real homes.
+---
+
+## Architectural Principles
+
+LifeSphere is engineered for real households in South and Southeast Asia where power and Wi-Fi are intermittent and safety cannot depend on a remote server.
+
+### 1. Offline-First Local Backbone
+- **Edge Compute:** RDK X5 (ROS 2) and ESP32-S3-mini nodes communicate over a local **MQTT** backbone managed by **HollowCore**.
+- **Deterministic Safety Paths:** Fire, gas, and emergency-stop signals trigger locally and never wait for AI inference or internet access.
+- **Controller Isolation:** On HollowRover, drivetrain control is electrically and logically isolated from manipulator control via a dual-ESP32 split.
+
+### 2. Privacy & Regulatory Alignment
+- **Local Processing By Default:** Raw sensor and voice data stay inside the home unless optional cloud features are explicitly enabled.
+- **Explicit Biometric Consent:** Camera and face-recognition features are opt-in only, with clear data retention/deletion rules and a non-biometric fallback.
+- **Legal Alignment:** Designed around the **Bangladesh Personal Data Protection Act 2026 (Act No. 63 of 2026)**, with international adaptation planned for **GDPR** (EU) and **FDA General Wellness** guidance (US) prior to export.
+
+### 3. Human-in-the-Loop Safety Boundaries
+- **No Clinical Diagnosis Claims:** Vital32 and SphereAI provide wellness observation and early-warning trends for human/clinician review. They never diagnose illness or predict seizures.
+- **Verified Medication Schedules:** Prescription OCR only drafts an initial schedule. An authorized caregiver or pharmacist must verify every field before the dispenser runs.
+- **Fail-Safe Mobility:** HollowRover halts immediately if a path is blocked, localization confidence drops, or a manual stop is pressed.
+
+## Intended End-to-End Care Flow
+
+1. **Detect (`Vital32`):** Catches a slow temperature rise (circadian + CUSUM math) or fall impact on the wrist.
+2. **Ask (`SphereAI`):** Checks in calmly by voice, combining spoken response with vital context to avoid false alarms.
+3. **Decide (`HollowCore`):** Updates the shared local care state, logs timestamps, notifies caregivers if needed, and unlocks only a verified dose.
+4. **Deliver (`HollowRover`):** Moves to assist or open a check-in, stopping immediately if any obstacle or uncertainty appears.
+
+> Subsystems are built and tested individually today; full multi-room end-to-end integration is the active engineering milestone.

@@ -1,0 +1,12 @@
+{
+  "title": "Subsystems",
+  "defaultOpen": true,
+  "pages": [
+    "index",
+    "vital32",
+    "sphereai",
+    "hollowrover",
+    "entryguard",
+    "hollowcore"
+  ]
+}

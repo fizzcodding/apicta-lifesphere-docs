@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+@theme {
+  --font-sans: var(--font-sans), 'Poppins', system-ui, sans-serif;
+  --font-serif: var(--font-serif), 'Noto Serif', Georgia, serif;
+}
+
+:root {
+  --color-fd-background: #f8fbff;
+  --color-fd-foreground: #1e2a5e;
+  --color-fd-muted: #eaf0f8;
+  --color-fd-muted-foreground: #4c5b7a;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #1e2a5e;
+  --color-fd-card: rgba(255, 255, 255, 0.88);
+  --color-fd-card-foreground: #1e2a5e;
+  --color-fd-border: #d4e1f0;
+  --color-fd-primary: #1e2a5e;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #eaf0f8;
+  --color-fd-secondary-foreground: #1e2a5e;
+  --color-fd-accent: #e3f2f7;
+  --color-fd-accent-foreground: #2f7a96;
+  --color-fd-ring: #2f7a96;
+}
+
+.dark {
+  --color-fd-background: #0f162e;
+  --color-fd-foreground: #eef4fb;
+  --color-fd-muted: #182347;
+  --color-fd-muted-foreground: #9fb2d1;
+  --color-fd-card: rgba(22, 33, 68, 0.88);
+  --color-fd-border: #253666;
+  --color-fd-primary: #8fd3e8;
+  --color-fd-primary-foreground: #0f162e;
+  --color-fd-accent: #1d3557;
+  --color-fd-accent-foreground: #8fd3e8;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--color-fd-background);
+  background-image:
+    radial-gradient(circle at 92% 4%, rgba(143, 211, 232, 0.24), transparent 36%),
+    linear-gradient(to right, rgba(47, 122, 150, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(47, 122, 150, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+  background-attachment: fixed;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(circle at 92% 4%, rgba(47, 122, 150, 0.18), transparent 36%),
+    linear-gradient(to right, rgba(143, 211, 232, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(143, 211, 232, 0.06) 1px, transparent 1px);
+}
+
+article h1,
+article h2 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}

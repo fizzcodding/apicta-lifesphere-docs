@@ -1,0 +1,42 @@
+---
+title: Overview
+description: Monitoring is not help. LifeSphere is a modular, offline-first home-care ecosystem built by Team Fälschen.
+---
+
+## Why LifeSphere Exists
+
+Most home health and safety products stop at alerts. A smartwatch pings a family member 40 minutes away, a camera records what already happened, and Western care robots cost $3,000+ while relying on cloud subscriptions.
+
+**LifeSphere closes the gap between detecting a problem and physically responding to it.**
+
+| Metric | Verified Figure | Source |
+| :--- | :--- | :--- |
+| Bangladesh out-of-pocket health spend | **72.5%** of current health expenditure (2022) | WHO / BBS |
+| Bangladesh average monthly household income | **Tk 32,422** (~$270/mo) | BBS HIES 2022 |
+| Bangladesh population aged 60+ | **8.7%** (2022) and rising | BBS SVRS 2022 |
+| Asia-Pacific population aged 60+ | **722M** today to **1.3B** by 2050 (1 in 4 people) | UN ESCAP |
+| Global population aged 60+ | **1.4B** (2030) to **2.1B** (2050) | WHO |
+| Global 60+ living in low- & middle-income countries | **80%** by 2050 | WHO |
+
+## One Ecosystem, Four Steps
+
+1. **Sense (`Vital32`)**: Wearable sensing on the wrist tracks vitals, temperature trends, motion, and ECG.
+2. **Understand (`SphereAI`)**: Local voice interface combines language, vocal prosody, and body signals before acting.
+3. **Coordinate (`HollowCore`)**: Maintains one shared local care state over MQTT and controls the verified medicine dispenser.
+4. **Act (`HollowRover` + `EntryGuard`)**: Mobile assistance platform delivers items or check-ins, while EntryGuard monitors doors, fire, and gas locally.
+
+## Modular By Design
+
+Families do not need to buy the full ecosystem on day one. Every module plugs into the same **HollowCore** care state, allowing households to adopt only what they need and expand over time. Core local safety never requires an internet connection or a monthly subscription. See [Business & Global Scale](/docs/business) for illustrative Bangladesh package bands.
+
+## Honest Stage Summary
+
+| Subsystem | Current Stage | Notes |
+| :--- | :--- | :--- |
+| **Vital32** | `PCB DESIGN` | 3-layer ESP32-S3-mini wearable, 14 sensors incl. ECG |
+| **HollowRover + CES** | `PHYSICAL DEMO` | RDK X5 + ROS 2 + dual-tool CES swap; 6-axis arm is `CAD ONLY` |
+| **SphereAI** | `PROTOTYPE` | Local voice & trimodal context pipeline |
+| **EntryGuard** | `PROTOTYPE` | Zone/environmental safety alerts; camera/face strictly opt-in |
+| **HollowCore + Dispenser** | `PROTOTYPE` | Local MQTT shared care state + closed-loop medicine dispenser |
+
+> LifeSphere is a prototype-stage wellness and home-assistance system. It does not diagnose disease, predict seizures, or replace clinical care.

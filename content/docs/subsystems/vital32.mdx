@@ -1,0 +1,22 @@
+---
+title: Vital32
+description: Three-layer ESP32-S3-mini wearable with 14 sensors including ECG and math-first early warnings.
+---
+
+**Stage:** `PCB DESIGN`
+
+Vital32 is a compact 3-layer wearable built around an **ESP32-S3-mini** with **DF40 board-to-board interconnects** and **14 sensors including ECG**.
+
+## Three-Layer PCB Stack
+
+- **PCB-01 (Processing & Power):** ESP32-S3-mini, display interface, power management.
+- **PCB-02 (Motion & Ambient):** Wrist IMU and environmental sensing.
+- **PCB-03 (Skin Contact & Optical):** ECG, optical pulse/SpO2, infrared skin temperature, and galvanic skin response (GSR).
+
+## Signal Processing (Math, Not Black-Box AI)
+
+1. **Fever Early Warning:** Circadian cosine baseline plus CUSUM catches gradual temperature rises across consecutive hourly readings.
+2. **Tremor-Band Monitoring (4 to 6 Hz):** Wrist IMU tracks persistent energy shifts in the 4 to 6 Hz band and flags them for clinician review.
+3. **Fall Check-In:** Freefall, impact, and stillness thresholds trigger a calm *"Are you okay?"* voice check-in before escalating.
+
+> Vital32 provides screening signals for human and clinician review. It does not diagnose disease or predict seizures.

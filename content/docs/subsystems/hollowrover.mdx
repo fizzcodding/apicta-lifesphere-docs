@@ -1,0 +1,27 @@
+---
+title: HollowRover + Dispenser & CES
+description: Mobile assistance platform running ROS 2 on RDK X5 with a 20-slot medication dispenser and Claw Exchange System (CES).
+---
+
+**Stage:** `PHYSICAL DEMO` (Claw Exchange System & 6-axis arm: `CAD DESIGN`)
+
+HollowRover turns home monitoring into physical help by bringing verified assistance directly to the resident.
+
+## Navigation & Localization
+
+- **Compute & Autonomy:** D-Robotics **RDK X5** running **ROS 2** with depth camera / LiDAR fallback.
+- **Dual-ESP32 Isolation:** One ESP32 drives the drivetrain; a second ESP32 runs the manipulator so motion safety stays isolated.
+- **User Localization:** UWB positioning plus differential barometry for floor discrimination (planned); **currently using BLE homing to locate Vital32**.
+- **Fail-Safe Behavior:** Stops immediately on obstacle detection, low localization confidence, or emergency stop.
+
+## 20-Slot Medication Dispenser (Mounted on HollowRover)
+
+- **Tri-Layered 20-Slot Carousel:** Delivers scheduled doses directly to Vital32's location.
+- **Human-in-the-Loop Prescriptions:** Prescription OCR only drafts an initial schedule; an authorized caregiver or pharmacist verifies medicine name, strength, and timing before activation.
+
+## Claw Exchange System (CES - `CAD DESIGN`)
+
+Two claws share one wrist: a **household gripper** and a **security ring**.
+- A single servo drives **one pinion along two racks**.
+- The chosen claw extends while the other retracts cleanly inside the housing.
+- **Nothing detaches and no external dock is needed.** *(Requires seed/fabrication funding to move from CAD to physical build.)*
