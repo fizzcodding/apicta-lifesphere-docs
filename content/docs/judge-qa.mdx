@@ -1,0 +1,32 @@
+---
+title: Judge Q&A & Verification
+description: Direct, evidence-backed answers to the toughest technical, clinical, and business questions about LifeSphere.
+---
+
+## 1. Why not just buy an Apple Watch or Alexa?
+Smartwatches and smart speakers are **monitoring and alert tools**, not physical-response systems. In our November 2026 audit of **13 commercial rivals**, Apple Watch scored highest at **4.5/10** because it cannot dispense medicine, move across a room, monitor home gas/fire, or coordinate offline devices under one state. Eight of 13 rivals scored **2.0/10 or less**, and single-function rivals cost **\$1,080 to \$2,770 over 3 years** with recurring subscriptions. See the full breakdown on [Our Innovation](/docs/innovation).
+
+## 2. What happens if the internet or power goes out?
+**HollowCore** runs an offline-first local **MQTT** care state inside the home. Local vital screening, voice check-ins, deterministic EntryGuard fire/gas alarms, and local rover coordination do not depend on cloud servers. Firebase is used strictly for remote caregiver sync when internet connectivity is available.
+
+## 3. How do you avoid false alarms?
+**Biology is not emotion.** A spike in heart rate or skin conductance after climbing stairs is not an emergency. **SphereAI** fuses three independent signals (Language, Voice prosody, and Vital32 Biology) and runs a confidence check that asks the resident directly before escalating to caregivers.
+
+## 4. What is actually built today vs. still in CAD or roadmap?
+We keep strict separation between completed prototypes and planned hardware:
+- **Vital32:** 3-layer KiCad PCB design complete (`ESP32-S3-mini`, 14 sensors incl. ECG, `DF40` interconnects); breadboard/sensor validation in progress.
+- **HollowRover + 20-Slot Dispenser:** Working prototype (`RDK X5` + ROS 2 + dual `ESP32` + BLE homing + onboard 20-slot dispenser with `AS5600` closed-loop encoder).
+- **Claw Exchange System (`CES`):** Currently `CAD` (1 servo, 1 pinion, 2 racks switching between household gripper and padded security ring with zero dock).
+- **Multi-floor localization (`UWB` + differential barometry):** Architectural roadmap; current physical prototype uses BLE homing.
+
+## 5. Is LifeSphere a certified medical device?
+**No.** LifeSphere is a prototype-stage wellness, screening, and home-assistance ecosystem. Vital32 outputs trend and screening signals for human or clinician review and does not diagnose disease, predict seizures, or replace clinical care.
+
+## 6. How can a ~\$8 to ~\$290 modular system be a real business?
+Modular architecture lets families start with a single high-need module (**EntryGuard ~\$8**, **Vital32 ~\$19**, **Medicine Dispenser ~\$28**) and expand onto the same **HollowCore** hub up to the complete package (**~\$290** hardware / **~\$323** planned with installation). Revenue stacks across four scaling engines: **Land & Expand (B2C)**, **Homes / Hospitals / Hotels**, **Institutional & NGO deployments**, and **Health Insurance Bundles** where preventing a single fall or missed-dose ER visit offsets multiples of the hardware cost. See [Business & Global Scale](/docs/business).
+
+## 7. Does this only work in Bangladesh?
+No. The UN tracks solo aging across **181+ countries**, WHO projects **2.1 billion** people aged 60+ by 2050 (**80%** in low- and middle-income countries) alongside **1.3 billion** people living with disabilities and an **11 million** health-worker shortage by 2030, and global home healthcare is projected to grow from **\$485.3B to \$1.01T+ by 2033** (10.5% CAGR, Grand View Research). Because LifeSphere is modular and offline-first, it configures for new markets without redesigning core hardware.
+
+## 8. Where are all external statistics sourced from?
+Every statistic in our presentation and documentation comes from primary public sources (WHO, UN ESCAP, UN DESA Policy Brief 186, BBS HIES/SVRS 2022, Grand View Research 2025). See the full verification table in [Sources & Citations](/docs/sources).

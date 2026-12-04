@@ -1,0 +1,51 @@
+---
+title: A Detailed Look at LifeSphere
+description: "End-to-end technical walkthrough of LifeSphere: 2:00 AM scenario trace, complete hardware and comms spec sheet, failure-mode resilience, and safety boundaries."
+---
+
+## How LifeSphere Operates at 2:00 AM (End-to-End Trace)
+
+To see why LifeSphere is different from a smartwatch or camera, follow one realistic home-care event when the resident is alone and home Wi-Fi drops:
+
+| Step | Time | Subsystem | Exact Action |
+| :---: | :---: | :--- | :--- |
+| **1** | `02:00:00` | **Vital32** | Wristband logs a sharp acceleration spike followed by stillness, or tracks a persistent circadian-baseline temperature rise via CUSUM. |
+| **2** | `02:00:02` | **HollowCore** | Local MQTT broker updates the single **Shared Care State** on the home LAN. No cloud round-trip is required. |
+| **3** | `02:00:04` | **SphereAI** | Local voice assistant checks Language, Voice tone/pauses, and Biology (GSR + skin temp from Vital32) and asks directly: *"Are you okay?"* |
+| **4** | `02:00:15` | **HollowRover** | If assistance or a scheduled dose is needed, HollowRover locates Vital32 locally (BLE homing today; UWB + differential barometry in roadmap), navigates safely, and triggers its onboard **20-slot three-stage dispenser** verified by closed-loop encoders. |
+| **5** | `02:00:18` | **EntryGuard** | Continues running deterministic local fire, smoke, gas, and motion checks independently. Safety alarms never wait for AI or cloud connectivity. |
+| **6** | `On Reconnect` | **HollowCore -> App** | Once internet connectivity returns, buffered logs and caregiver notifications sync automatically to Firebase without losing local event history. |
+
+---
+
+## Complete Engineering Spec Sheet
+
+| Subsystem | Compute & Controllers | Key Sensors & Actuators | Comms & Protocols | Current Build Stage |
+| :--- | :--- | :--- | :--- | :--- |
+| **Vital32** | `ESP32-S3-mini` (3-layer stacked PCB joined via `DF40` connectors) | 14 sensors incl. ECG (`AD8232`), optical pulse/SpO2 (`MAX30102`), IR skin temp (`MLX90614`), 6-axis IMU (`MPU6050`), environmental (`BME688`), analog GSR | I2C, Analog ADC, BLE advertisement, MQTT via hub | `PCB DESIGN` (KiCad 3-layer renders complete) |
+| **HollowRover** | `RDK X5` (10 TOPS NPU, ROS 2) + dual `ESP32` split (drivetrain vs. manipulator) | 4x gear motors + `BTS7960` drivers, `MPU6050`, onboard **20-slot 3-stage medicine dispenser** (`NEMA17` + `AS5600` closed-loop encoder + `MG995` shutter), dock-free **Claw Exchange System (`CES`)** | ROS 2, Serial/UART, BLE homing today (UWB + differential barometry in roadmap) | `PROTOTYPE` (`CES`: `CAD`) |
+| **SphereAI** | Local host / edge voice pipeline + `ESP32-S3` voice interface | `INMP441` I2S MEMS mic, `MAX98357A` I2S audio amp | I2S audio, local Wi-Fi/LAN, MQTT shared state | `PROTOTYPE` |
+| **HollowCore** | Local home coordination hub | Software state engine + local alert routing | Local `MQTT` broker (offline-first) + `Firebase` sync when online | `PROTOTYPE` |
+| **EntryGuard** | Distributed microcontroller safety nodes | `MQ-2` gas/smoke, `KY-026` flame, `PIR` motion (camera/face recognition strictly opt-in) | Deterministic local hardware triggers + local MQTT | `PROTOTYPE` |
+
+---
+
+## Offline Resilience & Failure Modes
+
+Real home-care hardware must behave predictably when things break:
+
+| Failure Condition | System Response |
+| :--- | :--- |
+| **Home Wi-Fi / Internet Drops** | **HollowCore** keeps every subsystem synced locally over MQTT. Vital32, SphereAI, EntryGuard, and HollowRover continue core local operation; caregiver alerts sync to Firebase once internet returns. |
+| **One Subsystem Goes Offline** | Remaining subsystems degrade gracefully instead of crashing the whole loop. EntryGuard fire and gas alarms still trigger locally even if the rover or voice assistant is powered off. |
+| **Low AI / Context Confidence** | **SphereAI** does not guess or trigger panic escalations. It runs a confidence check and asks the resident directly (*"Are you okay?"*) before escalating. |
+| **Obstacle in Rover Path** | **HollowRover** halts immediately when range/obstacle thresholds trip instead of forcing motion through an uncertain path. |
+| **OCR Prescription Uncertainty** | Every scanned prescription schedule requires explicit human verification of medicine name, strength, and timing before the 20-slot dispenser activates it. |
+
+---
+
+## Privacy, Consent & Clinical Boundaries
+
+1. **Screening, not diagnosis:** Vital32 uses deterministic math (circadian cosine baseline + CUSUM for slow fever trends, wrist IMU tremor-band tracking, stillness-verified fall check-ins) to surface screening signals for family or clinician review. It does not diagnose disease or predict seizures.
+2. **Local-first privacy:** Core sensing, voice check-ins, and safety alarms process locally inside the home. Any camera or facial enrollment feature is strictly opt-in with explicit resident consent.
+3. **Zero paywalled safety:** Emergency fire, gas, fall check-in, and local MQTT coordination work without a mandatory monthly cloud subscription.

@@ -3,11 +3,13 @@
   "pages": [
     "index",
     "what-is-lifesphere",
+    "detailed-look",
     "innovation",
     "subsystems",
     "architecture",
     "business",
     "case-study",
+    "judge-qa",
     "sources"
   ]
 }
