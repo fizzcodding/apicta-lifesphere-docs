@@ -23,13 +23,13 @@ Packs **14 sensors including ECG** onto a 3-layer **ESP32-S3-mini** wearable joi
 Fuses three independent dimensions before escalating: **Language** (intent & repetition), **Voice** (pitch, speaking speed, hesitation), and **Biology** (GSR & skin temperature from Vital32). When confidence is low, SphereAI asks the resident directly rather than firing false alarms.
 
 ### 4. Dual-Tool Mobile Assistance (`HollowRover` + `CES`)
-Runs **ROS 2** on an **RDK X5** with a dual-ESP32 hardware split isolating drivetrain safety from manipulation. Introduces the **CES interchangeable end-effector (`PHYSICAL DEMO`)** switching between a household gripper and a padded security ring, while halting immediately on obstacle or low confidence. *(6-axis arm is currently `CAD ONLY`.)*
+Runs **ROS 2** on an **RDK X5** with a dual-ESP32 hardware split isolating drivetrain safety from manipulation, using BLE homing today with UWB + differential barometry in roadmap. Features the dock-free **Claw Exchange System (`CES`, currently `CAD`)** where a single servo drives one pinion across two racks to switch between a household gripper and a padded security ring with zero external dock.
 
 ### 5. Deterministic Local Home Safety (`EntryGuard`)
-Distributed room and door nodes where **fire and gas alarms trigger locally and never wait for AI or cloud connectivity**. Any camera or enrolled-person recognition is strictly opt-in with explicit resident consent under Bangladesh's Personal Data Protection Act 2026.
+Distributed room and door nodes where **fire and gas alarms trigger locally and never wait for AI or cloud connectivity**. Any camera or enrolled-person recognition is strictly opt-in with explicit resident consent.
 
-### 6. Human-Verified Closed-Loop Medication (`Dispenser`)
-Combines a motorized closed-loop dispenser with OCR-assisted schedule drafting where **a human must verify every medicine name, strength, and time** before activation, tied directly into HollowCore's shared care state.
+### 6. Onboard 3-Stage Verified Medication (`20-Slot Dispenser on HollowRover`)
+Mounted directly on **HollowRover**, the 20-slot three-stage dispenser uses closed-loop encoders to verify each dose before delivery, paired with OCR-assisted schedule drafting where **a human must verify every medicine name, strength, and time** before activation.
 
 ---
 

@@ -1,0 +1,61 @@
+---
+title: What Is LifeSphere?
+description: A plain-English guide to what LifeSphere is, who it serves, the problems it solves, and how all five connected parts work together offline.
+---
+
+## Plain-English Definition
+
+**LifeSphere** is an offline-first home-care system made of five connected parts: a health wristband (**Vital32**), a local voice assistant (**SphereAI**), a local home hub (**HollowCore**), fire and gas safety nodes (**EntryGuard**), and a mobile robot carrying a 20-slot medicine dispenser (**HollowRover**).
+
+Together, they detect trouble, check in by voice, and physically deliver help inside the home even when Wi-Fi drops.
+
+---
+
+## Who Deserves LifeSphere
+
+LifeSphere is built for real families, not luxury labs:
+
+1. **Older adults living alone**: Globally, **16% of older women and 9% of older men** live alone (UN DESA), and the Asia-Pacific 60+ population is projected to grow from **722 million to 1.3 billion** by 2050 (UN ESCAP).
+2. **People with disabilities**: **1.3 billion people** (1 in 6 worldwide) live with significant disability and face daily health and mobility barriers (WHO).
+3. **Stretched working families**: Millions of seniors and disabled adults live with family but spend **8 to 10 hours alone during workdays**, while households in low- and middle-income markets carry heavy out-of-pocket healthcare costs (**72.5%** in Bangladesh, WHO).
+
+---
+
+## The Three Core Problems We Solve
+
+| # | Core Problem | Why Existing Tech Fails |
+| :---: | :--- | :--- |
+| **01** | **Caregiver Shortage** | WHO projects an **11 million global health-worker shortfall by 2030**. There are simply not enough human hands. |
+| **02** | **Fragmented Monitoring** | Watches, cameras, voice speakers, and pillboxes live in isolated silos and never share one live picture of the home. |
+| **03** | **Receiving Data, Never Acting** | A smartwatch pinging a phone 40 minutes away does not help someone on the floor at 2 AM. **The gap is between receiving data and physically acting on it.** |
+
+---
+
+## How the Closed Loop Works (4 Steps)
+
+Every event inside a LifeSphere home follows one coordinated loop:
+
+1. **Sense (`Vital32`)**: The 3-layer wrist wearable captures vitals, skin temperature, motion, and ECG across 14 sensors, running math-first personal baselines (circadian cosine + CUSUM for slow fever trends, tremor-band IMU tracking, and fall detection).
+2. **Understand (`SphereAI`)**: Before panicking or firing false alarms, SphereAI combines **Language** (what is said and routine drift), **Voice** (tone, pitch, pauses), and **Biology** (skin stress and temperature from Vital32) to check context and ask *"Are you okay?"* first.
+3. **Coordinate (`HollowCore`)**: The local home hub keeps every subsystem synchronized over **MQTT** with one shared care state. If the internet goes down, local care continues uninterrupted; when internet returns, caregiver updates sync over Firebase.
+4. **Assist (`HollowRover` + `EntryGuard`)**: **HollowRover** navigates to Vital32's location (BLE homing today; UWB + differential barometry in roadmap) and dispenses verified medication from its onboard **20-slot three-stage dispenser**. **EntryGuard** runs deterministic local fire, gas, and motion alarms that never wait for AI or cloud connectivity.
+
+---
+
+## Five Subsystems at a Glance
+
+| Subsystem | Role in the Loop | Current Build Stage | Deep-Dive Page |
+| :--- | :--- | :--- | :--- |
+| **Vital32** | 3-layer ESP32-S3-mini wearable (14 sensors incl. ECG, DF40 stack) | `PCB DESIGN` | [Vital32](/docs/subsystems/vital32) |
+| **HollowRover** | RDK X5 + ROS 2 mobile robot + onboard 20-slot dispenser + CES wrist | `PROTOTYPE` (`CES: CAD`) | [HollowRover](/docs/subsystems/hollowrover) |
+| **SphereAI** | Local voice interface & trimodal Language + Voice + Biology fusion | `PROTOTYPE` | [SphereAI](/docs/subsystems/sphereai) |
+| **HollowCore** | Local MQTT shared care state + Firebase caregiver sync when online | `PROTOTYPE` | [HollowCore](/docs/subsystems/hollowcore) |
+| **EntryGuard** | Deterministic local fire, gas, and motion safety nodes | `PROTOTYPE` | [EntryGuard](/docs/subsystems/entryguard) |
+
+---
+
+## What LifeSphere Is NOT (Honest Boundaries)
+
+- **Not a medical diagnosis device**: Vital32 produces screening signals for human and clinician review. It does not diagnose disease or predict seizures.
+- **Not a cloud-locked subscription**: Core safety, local alarms, and shared MQTT coordination work offline with zero paywalled safety.
+- **Not a replacement for human love**: LifeSphere exists so families do not have to choose between working to support their loved ones and knowing help will actually show up when they cannot be in the room.

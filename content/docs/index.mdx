@@ -20,23 +20,25 @@ Most home health and safety products stop at alerts. A smartwatch pings a family
 
 ## One Ecosystem, Four Steps
 
-1. **Sense (`Vital32`)**: Wearable sensing on the wrist tracks vitals, temperature trends, motion, and ECG.
+1. **Sense (`Vital32`)**: Wearable sensing on the wrist tracks vitals, temperature trends, motion, and ECG across 14 sensors.
 2. **Understand (`SphereAI`)**: Local voice interface combines language, vocal prosody, and body signals before acting.
-3. **Coordinate (`HollowCore`)**: Maintains one shared local care state over MQTT and controls the verified medicine dispenser.
-4. **Act (`HollowRover` + `EntryGuard`)**: Mobile assistance platform delivers items or check-ins, while EntryGuard monitors doors, fire, and gas locally.
+3. **Coordinate (`HollowCore`)**: Maintains one shared local care state over MQTT and syncs to Firebase when online.
+4. **Act (`HollowRover` + `EntryGuard`)**: Mobile assistance robot carries the 20-slot verified medicine dispenser directly to Vital32's location, while EntryGuard monitors fire, gas, and motion locally.
+
+New to the project? Start with [What Is LifeSphere?](/docs/what-is-lifesphere) for a plain-English breakdown of all five parts and how they fit together.
 
 ## Modular By Design
 
-Families do not need to buy the full ecosystem on day one. Every module plugs into the same **HollowCore** care state, allowing households to adopt only what they need and expand over time. Core local safety never requires an internet connection or a monthly subscription. See [Business & Global Scale](/docs/business) for illustrative Bangladesh package bands.
+Families do not need to buy the full ecosystem on day one. Every module plugs into the same **HollowCore** care state, allowing households to adopt only what they need and expand over time. Core local safety never requires an internet connection or a monthly subscription. See [Business & Global Scale](/docs/business) for modular pricing and global scaling across 181+ countries.
 
 ## Honest Stage Summary
 
 | Subsystem | Current Stage | Notes |
 | :--- | :--- | :--- |
-| **Vital32** | `PCB DESIGN` | 3-layer ESP32-S3-mini wearable, 14 sensors incl. ECG |
-| **HollowRover + CES** | `PHYSICAL DEMO` | RDK X5 + ROS 2 + dual-tool CES swap; 6-axis arm is `CAD ONLY` |
-| **SphereAI** | `PROTOTYPE` | Local voice & trimodal context pipeline |
-| **EntryGuard** | `PROTOTYPE` | Zone/environmental safety alerts; camera/face strictly opt-in |
-| **HollowCore + Dispenser** | `PROTOTYPE` | Local MQTT shared care state + closed-loop medicine dispenser |
+| **Vital32** | `PCB DESIGN` | 3-layer ESP32-S3-mini wearable, 14 sensors incl. ECG, DF40 connectors |
+| **HollowRover + 20-Slot Dispenser** | `PROTOTYPE` | RDK X5 + ROS 2 + dual ESP32 + onboard 20-slot dispenser; `CES` wrist is `CAD` |
+| **SphereAI** | `PROTOTYPE` | Local voice & trimodal Language + Voice + Biology pipeline |
+| **EntryGuard** | `PROTOTYPE` | Deterministic local fire, gas, and motion safety; camera/face strictly opt-in |
+| **HollowCore** | `PROTOTYPE` | Local MQTT shared care state + Firebase sync when online |
 
 > LifeSphere is a prototype-stage wellness and home-assistance system. It does not diagnose disease, predict seizures, or replace clinical care.

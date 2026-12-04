@@ -2,6 +2,7 @@
   "title": "LifeSphere Documentation",
   "pages": [
     "index",
+    "what-is-lifesphere",
     "innovation",
     "subsystems",
     "architecture",
