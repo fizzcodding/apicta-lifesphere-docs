@@ -25,3 +25,10 @@ Two claws share one wrist: a **household gripper** and a **security ring**.
 - A single servo drives **one pinion along two racks**.
 - The chosen claw extends while the other retracts cleanly inside the housing.
 - **Nothing detaches and no external dock is needed.** *(Requires seed/fabrication funding to move from CAD to physical build.)*
+
+## Planned Major Overhaul & HollowRover Lite (`PLANNED REDESIGN`)
+
+- **Compact Stair-Climbing Redesign:** Investigating a smaller chassis with track/wheel/hybrid locomotion, controlled center of gravity, encoder feedback, and torque/traction sizing. Must be validated on controlled stair geometries before claiming autonomous stair climbing.
+- **Tilt-2D LiDAR Perception:** Instead of expensive native 3D LiDAR, evaluating an affordable 2D LiDAR (candidates: `LD14/LD14P`, `D500`, `LSLIDAR N10`) on a controlled tilt pivot. Runs horizontal 2D SLAM in **Navigation Mode** and performs a controlled tilt sweep at safe stops in **Investigation Mode**.
+- **Separated Human Perception:** `SC230AI` camera (visual) + `YOLOv11` (human detection) + LiDAR (spatial geometry) + SLAM (localization) + face recognition (identity verification, where unknown stays unknown).
+- **HollowRover Lite (`FUTURE VARIANT`):** Planned lighter, lower-cost variant with a narrower mission profile; exact product boundary and BOM to be defined independently.

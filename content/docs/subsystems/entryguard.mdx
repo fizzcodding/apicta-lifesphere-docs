@@ -1,14 +1,20 @@
 ---
 title: EntryGuard
-description: Distributed local home-safety nodes for fire, gas, and opt-in entry awareness.
+description: Multi-zone local entry-point monitoring for doors, windows, and environmental hazards with zero cameras on the door node.
 ---
 
-**Stage:** `PROTOTYPE`
+**Stage:** `ARCHITECTURE FINALIZED / ENGINEERING IN PROGRESS`
 
-EntryGuard watches doors, rooms, and environmental hazards locally without cloud lock-in.
+EntryGuard is LifeSphere's physical entry-point monitoring subsystem. A single ESP32 controller monitors **1 to 5 entry points** (doors and windows; target base package **৳900**, scaling with additional zones) and publishes structured zone events locally over **MQTTS**.
 
-## Core Safety Rules
+## Hardware & Architecture Boundaries
 
-- **Fire and Gas Never Wait for AI:** Hazard sensors trigger immediate local alarms and HollowCore alerts without waiting for cloud connectivity or AI inference.
-- **Zone-Tagged Entry Alerts:** Room and door nodes report movement by zone into the shared care state.
-- **Opt-In Privacy By Design:** Any camera or enrolled-person recognition feature requires explicit resident consent, clear retention/deletion rules, and a non-biometric fallback aligned with Bangladesh's Personal Data Protection Act 2026.
+- **No Camera & No BLE Beacon on EntryGuard:** EntryGuard handles physical sensing and zone identification only. Visual verification happens on **HollowRover**, not on door sensors.
+- **Supervised Multi-Zone Inputs:** Designed to distinguish open, closed, disconnected, shorted, and tampered sensor states with electrical protection.
+- **Structured Event Flow:** Sensor change -> ESP32 identifies zone -> authenticated **MQTTS** event with event ID & sequence -> **SphereCore** shared state -> resolves zone location -> dispatches **HollowRover** when permitted.
+
+## Core Safety & Security Rules
+
+- **Observation Is Not Proof:** An open contact sensor does not prove an intruder entered. Unknown identity stays unknown, and a failed Rover investigation never auto-clears an incident.
+- **Fire and Life Safety Always Win:** Hazard sensors trigger immediate local alerts without waiting for cloud or AI. Automated security actions must never lock emergency exits or block manual overrides.
+- **Offline-First & Persistent:** Incidents are recorded locally and synchronized when connectivity returns.

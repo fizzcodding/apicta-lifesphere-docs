@@ -1,18 +1,20 @@
 ---
-title: HollowCore
-description: Unified local MQTT coordination backbone and approved home automation.
+title: HollowCore & SphereCore
+description: Bioadaptive environmental intelligence and physical control (HollowCore) paired with the shared-state control layer (SphereCore).
 ---
 
-**Stage:** `PROTOTYPE`
+**Stage:** `PROTOTYPE (Relay v1)` / `PLANNED REVAMP (Bioadaptive Environmental Control)`
 
-HollowCore is the local coordination brain connecting every LifeSphere module without cloud lock-in.
+LifeSphere separates physical environmental execution from software shared state so two subsystems never fight over the same actuator:
 
-## Shared Care State
+- **SphereCore (Shared State & Control Layer):** Owns resident profiles, comfort preferences, device registration, authorized commands, event history, and user-facing controls.
+- **HollowCore (Bioadaptive Environmental Intelligence):** Reads resident context from SphereCore plus real room sensors, executes permitted physical adaptations, and reports actual measured environmental state back.
 
-- Maintains one time-stamped local care state over **MQTT** so Vital32, SphereAI, EntryGuard, and HollowRover coordinate with zero duplicate commands.
-- Continues running essential local safety, alerts, and reminders when internet access drops.
+## Bioadaptive Control Loop (`PLANNED`)
 
-## Approved Home Automation
+`Sense -> Interpret -> Decide -> Actuate -> Measure -> Adjust`
 
-- Relay-based control of approved household lights and fans.
-- Manual physical override is always preserved so residents never lose control of their own home.
+- **Environmental Sensing:** Temperature, humidity, ambient light, CO2, occupancy, and dedicated hazardous-gas sensors (candidates: `SHT31`, `SCD41`, `BH1750`, `BME688`, plus dedicated gas sensors).
+- **Adaptive Lighting:** Independent brightness and warm/cool colour-temperature control via tunable-white LED drivers (PWM / 0-10V / DALI), not simple on/off relays.
+- **Climate & Air Control:** IR transmitter/receiver for split ACs (never rapid-cycling compressors with a relay), real fan speed controllers (AC regulator / BLDC / DC PWM), and ventilation/shading interfaces.
+- **Environmental Safety Supervisor:** Enforces safe operating ranges, prevents oscillation, and guarantees manual resident overrides always remain authoritative.

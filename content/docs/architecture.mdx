@@ -8,9 +8,11 @@ description: Sound local-first architecture, consent-first privacy, and human-in
 LifeSphere is engineered for real households in South and Southeast Asia where power and Wi-Fi are intermittent and safety cannot depend on a remote server.
 
 ### 1. Offline-First Local Backbone
-- **Edge Compute:** RDK X5 (ROS 2) and ESP32-S3-mini nodes communicate over a local **MQTT** backbone managed by **HollowCore**.
+- **Edge Compute & Local DB:** **RDK X5** acts as the central edge hub running an authenticated **MQTTS** broker (TLS, per-device identity, topic ACLs, event IDs, duplicate protection) and persistent local storage so all safety and environmental loops work offline.
+- **Clear Authority Boundaries:** **SphereCore** owns shared state, resident preferences, and user controls; **HollowCore** executes physical environmental control; **EntryGuard** reports physical zone events; **HollowRover** handles mobility and visual investigation.
+- **Secure Remote Access & Streaming (`PLANNED`):** Worldwide remote access via outbound-only encrypted tunnel (zero router port forwarding) and remote HollowRover camera streaming via **WebRTC (SRTP)**. Existing Firebase dependencies are retained until every path is mapped and cleanly migrated.
 - **Deterministic Safety Paths:** Fire, gas, and emergency-stop signals trigger locally and never wait for AI inference or internet access.
-- **Controller Isolation:** On HollowRover, drivetrain control is electrically and logically isolated from manipulator control via a dual-ESP32 split.
+- **Controller Isolation:** On HollowRover, drivetrain control is electrically and logically isolated from manipulator control.
 
 ### 2. Privacy & Regulatory Alignment
 - **Local Processing By Default:** Raw sensor and voice data stay inside the home unless optional cloud features are explicitly enabled.
